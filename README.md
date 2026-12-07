@@ -1,114 +1,51 @@
-<div align="center">
-  <a href="https://v2.nonebot.dev/store"><img src="https://github.com/A-kirami/nonebot-plugin-template/blob/resources/nbp_logo.png" width="180" height="180" alt="NoneBotPluginLogo"></a>
-  <br>
-  <p><img src="https://github.com/A-kirami/nonebot-plugin-template/blob/resources/NoneBotPlugin.svg" width="240" alt="NoneBotPluginText"></p>
-</div>
+# NoneBot ChatGPT API Plugin
 
-<div align="center">
+[English](https://github.com/SanJerry007/nonebot-plugin-chatgpt-api/blob/master/README.md) | [简体中文](https://github.com/SanJerry007/nonebot-plugin-chatgpt-api/blob/master/README_CN.md)
 
-# Nonebot Plugin Chatgpt Api
+NoneBot2 plugin for multi-turn chat through the OpenAI Chat Completions API, with per-user system prompts and saved conversation recovery.
 
-_✨ ChatGPT (OpenAI API 接口版) ✨_
+Mention the bot with a question, then mention it again with a follow-up. Replies appear as text by default. The plugin can also render a Markdown reply as a picture.
 
-<a href="./LICENSE">
-    <img src="https://img.shields.io/github/license/SanJerry007/nonebot-plugin-chatgpt-api.svg" alt="license">
-</a>
-<a href="https://pypi.python.org/pypi/nonebot-plugin-chatgpt-api">
-    <img src="https://img.shields.io/pypi/v/nonebot-plugin-chatgpt-api.svg" alt="pypi">
-</a>
-<img src="https://img.shields.io/badge/python-3.9+-blue.svg" alt="python">
+## Install from Source
 
-</div>
+The published PyPI version 1.1.5 logs the plugin configuration at startup, which can expose the API key. From this corrected source checkout, run the following command in your bot's Python environment.
 
-## 📖 介绍
+```shell
+python -m pip install .
+```
 
-通过调用 OpenAI API 接口进行多轮对话、图像生成等任务，支持 ChatGPT、Genimi、DeepSeek 等多个模型。基于 `nonebot-plugin-chatgpt` 插件进行修改和扩展，提供更高效的 API 调用和自定义配置。
+Load the plugin with `nonebot.load_plugin("nonebot_plugin_chatgpt_api")` in `bot.py`. Rotate any key exposed in shared logs.
 
-## 💿 安装
+## Configuration
 
-<details>
-<summary>使用 nb-cli 安装</summary>
-在 nonebot2 项目的根目录下打开命令行，输入以下指令即可安装：
+Set `chatgpt_api_key` in your NoneBot2 project's `.env`. To use another Chat Completions endpoint, set `chatgpt_base_url` and `chatgpt_model` to the URL and model supplied by your provider.
 
-    nb plugin install nonebot-plugin-chatgpt-api
+| Setting | Default | Purpose |
+| --- | --- | --- |
+| `chatgpt_model` | `gpt-4o` | Model sent with each request |
+| `chatgpt_return_image` | `False` | Render the text reply as an image |
+| `chatgpt_cd_time` | `5` | Seconds between messages from one user |
+| `chatgpt_timeout_time_chat` | `10` | Minutes of inactivity before a conversation resets |
+| `chatgpt_log_chat_history` | `True` | Save conversations locally for recovery |
 
-</details>
+The plugin also saves API call statistics and system prompts by default. See the [configuration model](https://github.com/SanJerry007/nonebot-plugin-chatgpt-api/blob/master/nonebot_plugin_chatgpt_api/config.py) for all settings and the [localstore documentation](https://github.com/nonebot/plugin-localstore#cache-path) for cache locations.
 
-<details>
-<summary>使用包管理器安装</summary>
-在 nonebot2 项目的插件目录下，打开命令行，根据你使用的包管理器，输入相应的安装命令：
+## Chat Commands
 
-<details>
-<summary>pip</summary>
+Use the Chinese command text shown below or type `/help` for help. In a group, replace `@bot` with a mention of the bot.
 
-    pip install nonebot-plugin-chatgpt-api
+| Command | Action |
+| --- | --- |
+| `/help` or `/帮助` | Show the available commands |
+| `@bot 提示词` | Manage your system prompt |
+| `@bot 刷新` | Start a new conversation |
+| `@bot 恢复` | Restore your most recently saved conversation |
 
-</details>
-<details>
-<summary>pdm</summary>
+## Compare NoneBot Chat Plugins
 
-    pdm add nonebot-plugin-chatgpt-api
+| Plugin | Connection |
+| --- | --- |
+| [This plugin](https://github.com/SanJerry007/nonebot-plugin-chatgpt-api/blob/master/nonebot_plugin_chatgpt_api/chatgpt_api.py) | Uses an API key with a configurable Chat Completions endpoint and model. |
+| [Upstream nonebot-plugin-chatgpt](https://github.com/A-kirami/nonebot-plugin-chatgpt#readme) | Documents ChatGPT session tokens and account login in its configuration. |
 
-</details>
-<details>
-<summary>poetry</summary>
-
-    poetry add nonebot-plugin-chatgpt-api
-
-</details>
-<details>
-<summary>conda</summary>
-
-    conda install nonebot-plugin-chatgpt-api
-
-</details>
-
-打开 nonebot2 项目的 `bot.py` 文件，在其中写入：
-
-    nonebot.load_plugin('nonebot_plugin_chatgpt_api')
-
-</details>
-
-## ⚙️ 配置
-
-在 nonebot2 项目的 `.env` 文件中添加下表中的必填配置：
-
-|             配置项              | 必填 |       默认值        |           说明            |
-|:----------------------------:|:--:|:----------------:|:-----------------------:|
-|       chatgpt_api_key        | 是  |                  |      OpenAI API 密钥      |
-|       chatgpt_base_url       | 否  |       None       |   OpenAI API 调用的 URL    |
-|    chatgpt_http_proxy_url    | 否  |       None       |        HTTP 代理地址        |
-|        chatgpt_model         | 否  |      gpt-4o      |         调用的模型名称         |
-|       chatgpt_bot_name       | 否  |     ChatGPT      |    机器人的名称（用于一些特定回复）     |
-|  chatgpt_gen_args_json_file  | 否  |       None       |     生成参数的 JSON 文件路径     |
-|     chatgpt_return_image     | 否  |      False       | 是否将回复以 markdown 格式渲染为图片 |
-|       chatgpt_cd_time        | 否  |        5         |      聊天对话的冷却时间（秒）       |
-|  chatgpt_timeout_time_chat   | 否  |        10        |       聊天的超时时间（分钟）       |
-| chatgpt_timeout_time_setting | 否  |        5         |    与设置相关的命令的超时时间（分钟）    |
-|   chatgpt_timeout_respond    | 否  |       True       |        超时后是否自动回复        |
-|    chatgpt_log_api_stats     | 否  |       True       |    是否保存 API 调用统计信息日志    |
-|  chatgpt_log_system_prompt   | 否  |       True       |      是否保存系统提示词历史日志      |
-|   chatgpt_log_chat_history   | 否  |       True       |       是否保存对话历史日志        |
-
-如果要更改日志保存路径，请在 `.env` 文件中额外设置 `LOCALSTORE_CACHE_DIR`，默认路径请参考[此处](https://github.com/nonebot/plugin-localstore?tab=readme-ov-file#cache-path)。
-
-## 🎉 使用
-
-默认配置下，`@机器人`加任意文本即可开始聊天。
-
-|    指令    |  范围   |    说明     |
-|:--------:|:-----:|:---------:|
-|   /帮助    | 群聊/私聊 | 查看插件的使用帮助 |
-| @机器人 提示词 | 群聊/私聊 |  修改系统提示词  |
-| @机器人 刷新  | 群聊/私聊 |  开启新的对话   |
-| @机器人 恢复  | 群聊/私聊 |  恢复上次的对话  |
-
-## 🤝 贡献
-
-### 🎉 鸣谢
-
-感谢以下开发者对该项目做出的贡献：
-
-<a href="https://github.com/SanJerry007/nonebot-plugin-chatgpt-api/graphs/contributors"> 
-<img src="https://contrib.rocks/image?repo=SanJerry007/nonebot-plugin-chatgpt-api" /> 
-</a>
+[Contributors](https://github.com/SanJerry007/nonebot-plugin-chatgpt-api/graphs/contributors) · [MIT License](https://github.com/SanJerry007/nonebot-plugin-chatgpt-api/blob/master/LICENSE)

@@ -1,8 +1,8 @@
 [project]
 name = "nonebot-plugin-chatgpt-api"
 version = "1.1.5"
-description = "NoneBot2 plugin for AI chat with OpenAI API."
-authors = [{ name = "SanJerry007", email = "sandy375408563@gmail.com" }]
+description = "Multi-turn chat for NoneBot2 through the OpenAI Chat Completions API."
+authors = [{ name = "SanJerry007" }]
 license = { text = "MIT" }
 dependencies = [
     "nonebot2>=2.4.1",

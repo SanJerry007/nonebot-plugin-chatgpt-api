@@ -52,4 +52,3 @@ class ChatGPTAPIConfig(BaseModel):
 NONEBOT_CONFIG = get_driver().config
 PLUGIN_CONFIG = get_plugin_config(ChatGPTAPIConfig)
 PLUGIN_CONFIG.post_init()
-logger.info(PLUGIN_CONFIG)

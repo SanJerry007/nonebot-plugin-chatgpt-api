@@ -11,7 +11,7 @@ from .config import ChatGPTAPIConfig
 
 __plugin_meta__ = PluginMetadata(
     name="ChatGPT (OpenAI API 接口版)",
-    description="通过调用 OpenAI API 接口进行多轮对话、图像生成等任务，支持 ChatGPT、Gemini、DeepSeek 等多个模型，基于 `nonebot-plugin-chatgpt` 插件修改",
+    description="在 NoneBot2 中接入 OpenAI Chat Completions API，支持多轮对话。每位用户都可以设置自己的系统提示词，恢复上次保存的对话。",
     usage="@bot [内容]",
     type="application",
     homepage="https://github.com/SanJerry007/nonebot-plugin-chatgpt-api",
